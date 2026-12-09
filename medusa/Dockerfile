@@ -10,6 +10,9 @@ RUN apt-get update && apt-get install -y python3 python3-pip python-is-python3
 
 RUN yarn install --loglevel=error
 
+# Apply patches/ (medusa-variant-images admin refresh-timer fix); dev dependency, builder stage only
+RUN yarn patch-package
+
 RUN yarn run build
 
 
