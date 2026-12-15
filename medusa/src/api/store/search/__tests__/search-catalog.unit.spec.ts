@@ -119,6 +119,8 @@ describe("catalog search", () => {
     expect(outerSelect).not.toContain("description")
     expect(outerSelect).not.toContain("metadata")
     expect(built.countSql).toContain("count(*)::int")
+    expect((built.listSql.match(/\?/g) || []).length).toBe(built.listBindings.length)
+    expect((built.countSql.match(/\?/g) || []).length).toBe(built.countBindings.length)
     expect(built.listBindings[0]).toEqual(["sc_store"])
     expect(built.listBindings.slice(-2)).toEqual([12, 24])
     expect(built.countBindings).toEqual([

@@ -103,7 +103,10 @@ export function containsWord(normalizedHaystack: string, token: string): boolean
 }
 
 function sqlNormalized(expression: string): string {
-  return `regexp_replace(regexp_replace(translate(lower(coalesce(${expression}, '')), '${FOLD_FROM}', '${FOLD_TO}'), '(\\d),(\\d)', '\\1.\\2', 'g'), '(\\d+(?:\\.\\d+)?)\\s*l\\y', '\\1l', 'g')`
+  // `{0,1}` instead of `?`: Knex treats every `?` in a raw query as a
+  // binding, including one inside a regex literal, and then throws before
+  // Postgres runs.
+  return `regexp_replace(regexp_replace(translate(lower(coalesce(${expression}, '')), '${FOLD_FROM}', '${FOLD_TO}'), '(\\d),(\\d)', '\\1.\\2', 'g'), '(\\d+(\\.\\d+){0,1})\\s*l\\y', '\\1l', 'g')`
 }
 
 export function buildProductSearch(input: {
